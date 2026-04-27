@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
+/*
+  Semantic tokens — ASB Design System v0 ([MCC-12](/MCC/issues/MCC-12) document `design-system-v0`).
+  Light mode only at v0; dashboard-spec uses same palette for operator surfaces.
+*/
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --surface-canvas: #fbf9f6;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f2efea;
+  --surface-inverse: #1b1a17;
+  --content-primary: #1b1a17;
+  --content-secondary: #5c584f;
+  --content-tertiary: #8b8678;
+  --content-inverse: #fbf9f6;
+  --content-on-brand: #ffffff;
+  --border-subtle: #ece7de;
+  --border-default: #d6cfc0;
+  --border-strong: #5c584f;
+  --border-focus: #2e5bff;
+  --brand-default: #e0633a;
+  --brand-hover: #c9522c;
+  --brand-pressed: #a8431f;
+  --brand-subtle: #fcebe0;
+  --success-default: #1f7a4d;
+  --success-subtle: #e1f2e8;
+  --warning-default: #9a6a00;
+  --warning-subtle: #fbefd0;
+  --critical-default: #b3261e;
+  --critical-subtle: #fce4e2;
+  --info-default: #1f4fbf;
+  --info-subtle: #e2eafc;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --shadow-raised: 0 1px 2px rgba(27, 26, 23, 0.06),
+    0 1px 3px rgba(27, 26, 23, 0.08);
+  --shadow-popover: 0 8px 24px rgba(27, 26, 23, 0.12),
+    0 2px 6px rgba(27, 26, 23, 0.08);
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-surface-canvas: var(--surface-canvas);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-content-primary: var(--content-primary);
+  --color-content-secondary: var(--content-secondary);
+  --color-content-tertiary: var(--content-tertiary);
+  --color-content-on-brand: var(--content-on-brand);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-focus: var(--border-focus);
+  --color-brand-default: var(--brand-default);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-pressed: var(--brand-pressed);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-success-default: var(--success-default);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning-default: var(--warning-default);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-critical-default: var(--critical-default);
+  --color-critical-subtle: var(--critical-subtle);
+  --color-info-default: var(--info-default);
+  --color-info-subtle: var(--info-subtle);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--surface-canvas);
+  color: var(--content-primary);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
